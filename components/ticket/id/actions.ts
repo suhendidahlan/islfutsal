@@ -141,7 +141,7 @@ export const storeData = async (prevState: unknown, formData: FormData) => {
       idProduk: "belum",
       namaProduk: "Ticket: " + pertandingan.timA + " VS " + pertandingan.timB,
       harga: tiketKategori.harga,
-      size: "uncategorized",
+      size: "user",
       qty: jumlah,
       berat: 0,
       ongkir: 0,

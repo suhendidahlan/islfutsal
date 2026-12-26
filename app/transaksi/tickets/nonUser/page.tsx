@@ -11,6 +11,7 @@ import Image from "next/image";
 import { HiArrowLongRight } from "react-icons/hi2";
 import { redirect, useSearchParams } from "next/navigation";
 import { IoMdClose } from "react-icons/io";
+import { TfiClose } from "react-icons/tfi";
 
 const RiwayatTrans = () => {
   const params = useSearchParams();
@@ -40,6 +41,7 @@ const RiwayatTrans = () => {
   //
   const [idTrans, setIdTrans] = useState("");
   const [password, setPassword] = useState("");
+  const [popUpUser, setPopUpUser] = useState("");
   const [popUp, setPopUp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submit, setSubmit] = useState("");
@@ -198,7 +200,7 @@ const RiwayatTrans = () => {
                   </div>
                   {list.statusBayar === "Lunas" && (
                     <div className="">
-                      {tiket.cat === "regular" && (
+                      {list.size === "non" && (
                         <div
                           onClick={() => {
                             setPopUp(true);
@@ -209,7 +211,18 @@ const RiwayatTrans = () => {
                           Show Ticket
                         </div>
                       )}
-                      {tiket.cat === "quick" && (
+                      {list.size === "user" && (
+                        <div
+                          onClick={() => {
+                            setPopUpUser("open");
+                            setIdTrans(list.id);
+                          }}
+                          className={`text-center p-1 rounded-md mx-[20%] shadow-md bg-blue-600 text-white`}
+                        >
+                          Show Ticket
+                        </div>
+                      )}
+                      {list.size === "quick" && (
                         <div
                           className={`text-center p-1 rounded-md mx-[20%] shadow-md bg-blue-600 text-white`}
                         >
@@ -334,6 +347,45 @@ const RiwayatTrans = () => {
                   anda.
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className={`${
+          popUpUser !== ""
+            ? `top-0 ease-out opacity-100`
+            : `-top-[150%] opacity-0 ease-out`
+        } w-full bg-stone-500/80 fixed laptop:px-[15%] h-screen z-50 duration-300 delay-300`}
+      >
+        <div className="mt-10 bg-white p-4 rounded-xl min-h-[80%]">
+          <div className="flex justify-between">
+            <button
+              onClick={() => {
+                setPopUpUser("");
+              }}
+              className="font-bold text-stone-700 rounded-md cursor-pointer active:bg-blue-200"
+            >
+              <TfiClose size={20} />
+            </button>
+          </div>
+          <div className="mt-4">
+            <p className="font-bold text-xl text-center bg-stone-100 rounded-md p-2">
+              Ticket Log
+            </p>
+            <div className="text-center text-sm italic text-slate-500 my-10">
+              <p>
+                Ticket ini diproses melalui transaksi payment gate user ID.
+                Silahkan login untuk bisa mengakses ticket anda.
+              </p>
+            </div>
+            <div className="flex justify-center">
+              <Link
+                href={`/login`}
+                className={`text-center bg-slate-800 text-white w-full font-medium py-2.5 px-6 text-base rounded-md hover:bg-slate-600 mx-[20%]`}
+              >
+                Login
+              </Link>
             </div>
           </div>
         </div>

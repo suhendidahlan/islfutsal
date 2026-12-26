@@ -31,13 +31,13 @@ const FillDataSchema = z.object({
     })
     .optional(),
   metode: z.string().min(1),
-  nama: z.string().min(1),
-  tempatLahir: z.string().min(1),
-  tanggalLahir: z.string().min(1),
-  alamat: z.string().min(1),
-  noTelp: z.string().min(1),
-  noPunggung: z.string().min(1),
-  posMain: z.string().min(1),
+  nama: z.string().min(1, "Anda belum mengisi nama."),
+  tempatLahir: z.string().min(1, "Anda belum tempat lahir."),
+  tanggalLahir: z.string().min(1, "Anda belum mengisi tanggal lahir."),
+  alamat: z.string().min(1, "Anda belum mengisi alamat."),
+  noTelp: z.string().min(1, "Anda belum mengisi nomor telepon."),
+  noPunggung: z.string().min(1, "Anda belum mengisi nomor punggung."),
+  posMain: z.string().min(1, "Anda belum mengisi posisi."),
   kartuPelajar: z
     .any()
     .refine((file) => file.size === 0 || file.type.startsWith("image/"), {
@@ -69,11 +69,11 @@ const FillDataSchemaOfficial = z.object({
     })
     .optional(),
   metode: z.string().min(1),
-  nama: z.string().min(1),
-  tempatLahir: z.string().min(1),
-  tanggalLahir: z.string().min(1),
-  alamat: z.string().min(1),
-  noTelp: z.string().min(1),
+  nama: z.string().min(1, "Anda belum mengisi nama."),
+  tempatLahir: z.string().min(1, "Anda belum mengisi tempat lahir."),
+  tanggalLahir: z.string().min(1, "Anda belum mengisi tanggal lahir."),
+  alamat: z.string().min(1, "Anda belum mengisi alamat."),
+  noTelp: z.string().min(1, "Anda belum mengisi nomor telepon."),
 });
 
 // LOGIN TEAM REGISTRASI

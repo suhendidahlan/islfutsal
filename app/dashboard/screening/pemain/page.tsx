@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { jabatan, pemain, team } from "@prisma/client";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { IoMdClose } from "react-icons/io";
 import { SubmitButtonVerif } from "@/components/user/button";
 import { useFormState } from "react-dom";
@@ -13,6 +13,7 @@ import { FiCheck } from "react-icons/fi";
 import { DocEvent, ImageEvent } from "@/components/pageComponent/image/event";
 
 const ListPemainsPage = () => {
+  const router = useRouter();
   const params = useSearchParams();
   const id = params.get("id");
   const [verif, setVerif] = useState(false);
@@ -90,6 +91,9 @@ const ListPemainsPage = () => {
   return (
     <div className="">
       <div className="">
+        <button className="mx-4 bg-stone-100 p-2" onClick={() => router.back()}>
+          Back
+        </button>
         <div className="flex justify-between m-4">
           <div className="text-[18px] laptop:text-[22px] font-bold">
             SQUAD LIST

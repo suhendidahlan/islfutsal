@@ -203,6 +203,8 @@ const ListTeamPage = () => {
         })
         .then((data) => {
           setRes(data.res);
+          setKlikTimA(false);
+          setKlikTimB(false);
         });
     };
 
@@ -384,8 +386,276 @@ const ListTeamPage = () => {
     }
   }, [idTeamFront]);
 
+  //
+  const [klikTimA, setKlikTimA] = useState(false);
+  const [klikTimB, setKlikTimB] = useState(false);
+
   return (
     <div className="">
+      <div
+        className={`${
+          klikTimA ? `opacity-100` : `-translate-x-full opacity-0`
+        } w-full bg-stone-500/80 fixed h-screen z-50 duration-300 delay-300 ease-out`}
+      >
+        <div className="bg-white rounded-xl my-2 p-2">
+          <div className="flex justify-between my-2">
+            <button
+              onClick={() => {
+                setKlikTimA(!klikTimA);
+              }}
+              className="font-bold text-stone-700 rounded-md cursor-pointer active:bg-blue-200"
+            >
+              <TfiClose size={25} />
+            </button>
+          </div>
+          <div className="font-bold p-1 border-b bg-stone-100 text-center flex justify-between items-center">
+            <div
+              className={`${butBackTeamA == false ? `hidden` : `cursor-pointer active:bg-blue-200`}`}
+              onClick={() => setIdTeamBack(match?.idTeamA || "")}
+            >
+              <IoIosArrowDropleft size={30} className="opacity-50" />
+            </div>
+            <div className="">{match?.timA}</div>
+            <div
+              className={`${butNextTeamA == false ? `hidden` : `cursor-pointer active:bg-blue-200`}`}
+              onClick={() => setIdTeamFront(match?.idTeamA || "")}
+            >
+              <IoIosArrowDropright size={30} className="opacity-50" />
+            </div>
+          </div>
+          <div className="">
+            {lineUpA?.map((item: pemain) => {
+              const yellow = yellowTimA.filter((y) => y.idPemain === item.id);
+              const red = redTimA.filter((r) => r.idPemain === item.id);
+              const goal = golTimA.filter((g) => g.idPemain === item.id);
+              return (
+                <div className="flex items-center m-1 p-1" key={item.id}>
+                  <div className="flex w-[70%] items-center w-full">
+                    <div className="w-[40%]">
+                      <ImageEventUnOp
+                        src={item.keyFoto}
+                        alt=""
+                        width={100}
+                        height={100}
+                        myClass="rounded-md"
+                      />
+                    </div>
+                    <div className="w-[60%] ml-2">
+                      <div className="flex border-b items-center">
+                        <p className="text-md font-bold w-[20%]">
+                          {item.noPunggung}
+                        </p>
+                        <p className="text-[11px] w-[60%] leading-[11px]">
+                          {item.nama}
+                        </p>
+                        <div className="w-[20%] text-[10px] flex text-center">
+                          <div
+                            className={`${yellow.length > 0 ? `w-1/2 bg-yellow-500 text-white` : `hidden`}`}
+                          >
+                            {yellow.length}
+                          </div>
+                          <div
+                            className={`${red.length > 0 ? `w-1/2 bg-red-500 text-white` : `hidden`}`}
+                          >
+                            {red.length}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="">
+                        <div className="grid grid-cols-5 gap-1 my-1">
+                          {optionKill.map((opt, x) => (
+                            <div
+                              className={`cursor-pointer p-1 text-xs rounded-md text-center ${opt.killFor === option && item.id === idPemain ? `bg-slate-700 text-white` : `${opt.bg} ${opt.text}`}`}
+                              onClick={() => {
+                                setOption(opt.killFor);
+                                setIdPemain(item.id);
+                              }}
+                              key={x}
+                            >
+                              {opt.title}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="my-2">
+                        {idPemain !== "" &&
+                        idMenit != 0 &&
+                        option !== "" &&
+                        idPemain === item.id ? (
+                          <div
+                            className="bg-slate-700 text-white text-xs cursor-pointer hover:bg-slate-600 p-2"
+                            onClick={() => {
+                              setSubmit("submit");
+                              setLoading(true);
+                            }}
+                          >
+                            {loading ? (
+                              <div className="text-center">Sending...</div>
+                            ) : (
+                              <div className="flex justify-around items-center">
+                                Send
+                                <HiArrowLongRight
+                                  size={20}
+                                  className="opacity-60"
+                                />
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <></>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="laptop:hidden grid grid-cols-5 gap-1 my-5">
+            {game.map((dy, x) => (
+              <div
+                className={`p-1 text-sm cursor-pointer rounded-md text-center hover:bg-slate-100 ${x + 1 == idMenit ? `bg-slate-700 text-white` : `bg-slate-200`}`}
+                onClick={() => setIdMenit(x + 1)}
+                key={x}
+              >
+                {x + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div
+        className={`${
+          klikTimB ? `opacity-100` : `translate-x-full opacity-0`
+        } w-full bg-stone-500/80 fixed h-screen z-50 duration-300 delay-300 ease-out`}
+      >
+        <div className="bg-white rounded-xl my-2 p-2">
+          <div className="flex justify-between my-2">
+            <button
+              onClick={() => {
+                setKlikTimB(!klikTimB);
+              }}
+              className="font-bold text-stone-700 rounded-md cursor-pointer active:bg-blue-200"
+            >
+              <TfiClose size={25} />
+            </button>
+          </div>
+          <div className="font-bold p-1 border-b bg-stone-100 text-center flex justify-between items-center">
+            <div
+              className={`${butBackTeamB == false ? `hidden` : `cursor-pointer active:bg-blue-200`}`}
+              onClick={() => setIdTeamBack(match?.idTeamB || "")}
+            >
+              <IoIosArrowDropleft size={30} className="opacity-50" />
+            </div>
+            <div className="">{match?.timB}</div>
+            <div
+              className={`${butNextTeamB == false ? `hidden` : `cursor-pointer active:bg-blue-200`}`}
+              onClick={() => setIdTeamFront(match?.idTeamB || "")}
+            >
+              <IoIosArrowDropright size={30} className="opacity-50" />
+            </div>
+          </div>
+          <div className="">
+            {lineUpB?.map((item: pemain) => {
+              const yellow = yellowTimB.filter((y) => y.idPemain === item.id);
+              const red = redTimB.filter((r) => r.idPemain === item.id);
+              const goal = golTimB.filter((g) => g.idPemain === item.id);
+              return (
+                <div className="flex items-center m-1 p-1" key={item.id}>
+                  <div className="flex w-[70%] items-center w-full">
+                    <div className="w-[40%]">
+                      <ImageEventUnOp
+                        src={item.keyFoto}
+                        alt=""
+                        width={100}
+                        height={100}
+                        myClass="rounded-md"
+                      />
+                    </div>
+                    <div className="w-[60%] ml-2">
+                      <div className="flex border-b items-center">
+                        <p className="text-md font-bold w-[20%]">
+                          {item.noPunggung}
+                        </p>
+                        <p className="text-[11px] w-[60%] leading-[11px]">
+                          {item.nama}
+                        </p>
+                        <div className="w-[20%] text-[10px] flex text-center">
+                          <div
+                            className={`${yellow.length > 0 ? `w-1/2 bg-yellow-500 text-white` : `hidden`}`}
+                          >
+                            {yellow.length}
+                          </div>
+                          <div
+                            className={`${red.length > 0 ? `w-1/2 bg-red-500 text-white` : `hidden`}`}
+                          >
+                            {red.length}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="">
+                        <div className="grid grid-cols-5 gap-1 my-1">
+                          {optionKill.map((opt, x) => (
+                            <div
+                              className={`cursor-pointer p-1 text-xs rounded-md text-center ${opt.killFor === option && item.id === idPemain ? `bg-slate-700 text-white` : `${opt.bg} ${opt.text}`}`}
+                              onClick={() => {
+                                setOption(opt.killFor);
+                                setIdPemain(item.id);
+                              }}
+                              key={x}
+                            >
+                              {opt.title}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="my-2">
+                        {idPemain !== "" &&
+                        idMenit != 0 &&
+                        option !== "" &&
+                        idPemain === item.id ? (
+                          <div
+                            className="bg-slate-700 text-white text-xs cursor-pointer hover:bg-slate-600 p-2"
+                            onClick={() => {
+                              setSubmit("submit");
+                              setLoading(true);
+                            }}
+                          >
+                            {loading ? (
+                              <div className="text-center">Sending...</div>
+                            ) : (
+                              <div className="flex justify-around items-center">
+                                Send
+                                <HiArrowLongRight
+                                  size={20}
+                                  className="opacity-60"
+                                />
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <></>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="laptop:hidden grid grid-cols-5 gap-1 my-5">
+            {game.map((dy, x) => (
+              <div
+                className={`p-1 text-sm cursor-pointer rounded-md text-center hover:bg-slate-100 ${x + 1 == idMenit ? `bg-slate-700 text-white` : `bg-slate-200`}`}
+                onClick={() => setIdMenit(x + 1)}
+                key={x}
+              >
+                {x + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
       <div className="bg-stone-100 p-2 flex justify-between items-center">
         <div className="flex mx-4 text-[20px] laptop:text-[26px]">
           <p className="mr-1">Matchday</p>
@@ -399,7 +669,7 @@ const ListTeamPage = () => {
         </Link>
       </div>
       <div className="flex">
-        <div className="w-[30%]">
+        <div className="hidden laptop:block laptop:w-[30%]">
           <div className="bg-white rounded-xl my-2 p-2">
             <div className="font-bold p-1 border-b bg-stone-100 text-center flex justify-between items-center">
               <div
@@ -506,7 +776,7 @@ const ListTeamPage = () => {
             </div>
           </div>
         </div>
-        <div className="w-[40%]">
+        <div className="w-full laptop:w-[40%]">
           <div className="">
             <div className="">
               <div className="p-2">
@@ -522,7 +792,10 @@ const ListTeamPage = () => {
                     <div className="flex items-center mb-2 py-1">
                       <div className="flex w-[100%] items-center bg-stone-100 p-2 rounded-md">
                         <div className="flex items-center w-[40%]">
-                          <div className="w-[30%] flex justify-center">
+                          <div
+                            className="w-[30%] flex justify-center"
+                            onClick={() => setKlikTimA(true)}
+                          >
                             <Image
                               src={match?.logoA || `/user.jpg`}
                               alt=""
@@ -556,7 +829,10 @@ const ListTeamPage = () => {
                               {match?.timB}
                             </Link>
                           </div>
-                          <div className="w-[30%] flex justify-center">
+                          <div
+                            className="w-[30%] flex justify-center"
+                            onClick={() => setKlikTimB(true)}
+                          >
                             <Image
                               src={match?.logoB || "/user.jpg"}
                               alt=""
@@ -834,7 +1110,7 @@ const ListTeamPage = () => {
                     </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-10 gap-1 my-5">
+                <div className="hidden laptop:block laptop:grid laptop:grid-cols-10 laptop:gap-1 my-5">
                   {game.map((dy, x) => (
                     <div
                       className={`p-1 text-sm cursor-pointer rounded-md text-center hover:bg-slate-100 ${x + 1 == idMenit ? `bg-slate-700 text-white` : `bg-slate-200`}`}
@@ -1207,7 +1483,7 @@ const ListTeamPage = () => {
             </div>
           </div>
         </div>
-        <div className="w-[30%]">
+        <div className="hidden laptop:block laptop:w-[30%]">
           <div className="bg-white rounded-xl my-2 p-2">
             <div className="font-bold p-1 border-b bg-stone-100 text-center flex justify-between items-center">
               <div

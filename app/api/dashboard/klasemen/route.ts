@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
         const myYellow = yellows.filter((yl) => yl.idTeam === item.idTeam);
         const myRed = reds.filter((rd) => rd.idTeam === item.idTeam);
         const jmlYell = myYellow.length * 1;
-        const jmlRed = myYellow.length * 2;
+        const jmlRed = myRed.length * 2;
 
         const myResult = {
           id: item.id,

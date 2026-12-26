@@ -630,7 +630,7 @@ const CompetitionPage = () => {
                 )}
               </div>
             </div>
-            <div className={`${!butCreate ? `hidden` : ``}`}>
+            <div className={`${!butCreate ? `hidden` : ``} mb-[250px]`}>
               <div className="flex items-center justify-center br-slate-100">
                 <div className="bg-white rounded-sm shadow p-8">
                   <h1 className="text-2xl font-bold mb-5">Create Ticket Cat</h1>

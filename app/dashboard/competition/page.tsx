@@ -8,7 +8,7 @@ import { DeleteButton } from "@/components/dashboard/competition/button";
 import { BiEditAlt } from "react-icons/bi";
 import ScrollToTop from "@/components/pageComponent/pageToTop";
 
-// export const dynamic = "force-dynamic";
+export const dynamic = "force-dynamic";
 
 const CompetitionPage = () => {
   const [kompetisi, setKompetisi] = useState<kompetisi[]>([]);

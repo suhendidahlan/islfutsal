@@ -49,8 +49,8 @@ const InfoRegis = () => {
         </div>
         <div className="m-4">
           {info.map((item: infoRegis) => (
-            <div className=" " key={item.id}>
-              <h2 className="font-bold mb-2">{item.title}</h2>
+            <div className="my-4" key={item.id}>
+              <h2 className="font-bold mb-1">{item.title}</h2>
               <p
                 className="text-sm text-justify"
                 dangerouslySetInnerHTML={{ __html: item.isi }}

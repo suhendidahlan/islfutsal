@@ -85,7 +85,7 @@ const CompetitionPage = ({ params }: { params: { id: string } }) => {
             <div className="bg-stone-100 flex justify-center items-center text-center my-2 border-y border-stone-400 py-3">
               <div className="font-bold">{item?.timA}</div>
               <div className="mx-2">vs</div>
-              <div className="font-bold">{item?.timA}</div>
+              <div className="font-bold">{item?.timB}</div>
             </div>
             <div className="flex">
               <div className="flex justify-center w-[35%] p-1 items-center">

@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
                 namaProduk:
                   "Ticket: " + pertandingan?.timA + " VS " + pertandingan?.timB,
                 harga: tiketKategori.harga,
-                size: "uncategorized",
+                size: "non",
                 qty: jumlah,
                 berat: 0,
                 ongkir: 0,
@@ -211,7 +211,7 @@ export async function POST(req: NextRequest) {
                 namaProduk:
                   "Ticket: " + pertandingan?.timA + " VS " + pertandingan?.timB,
                 harga: tiketKategori.harga,
-                size: "uncategorized",
+                size: "non",
                 qty: jumlah,
                 berat: 0,
                 ongkir: 0,
