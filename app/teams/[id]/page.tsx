@@ -112,12 +112,14 @@ const TeamIdPage = ({ params }: { params: { id: string } }) => {
       setJmlGol(scr.length);
       const ylc = yellow.filter((yl) => yl.idPemain === myPemainProfile.id);
       setYelC(ylc.length);
-      const rd = yellow.filter((rds) => rds.idPemain === myPemainProfile.id);
+      const rd = red.filter((rds) => rds.idPemain === myPemainProfile.id);
       setRedC(rd.length);
       const vtt = allVotes.filter((vs) => vs.idPemain === myPemainProfile.id);
       setJmlVote(vtt.length);
     }
   }, [myPemainProfile]);
+
+  const [popUpUser, setPopUpUser] = useState("");
 
   return (
     <div className="">
@@ -255,41 +257,44 @@ const TeamIdPage = ({ params }: { params: { id: string } }) => {
                           </div>
                         </div>
                         <div className="w-[20%] text-center cursor-pointer">
-                          {user ? (
-                            <div className="">
-                              {voteIsActive == true ? (
-                                <div
-                                  className={`${idPemainVote === item.id ? `bg-slate-600 text-white` : ``} font-bold border-[1px] border-stone-400 shadow-md rounded-md p-1 active:bg-blue-200`}
-                                  onClick={() => {
-                                    setKlikVote(true);
-                                    setMyPemain(item);
-                                  }}
-                                >
-                                  {idPemainVote === item.id ? `voted` : `vote`}
-                                </div>
-                              ) : (
-                                <div
-                                  className={``}
-                                  onClick={() => {
-                                    setKlikProfile(true);
-                                    setMyPemainProfile(item);
-                                  }}
-                                >
-                                  <FiArrowRight className="opacity-50" />
-                                </div>
-                              )}
-                            </div>
-                          ) : (
-                            <div
-                              className={``}
-                              onClick={() => {
-                                setKlikProfile(true);
-                                setMyPemainProfile(item);
-                              }}
-                            >
-                              <FiArrowRight className="opacity-50" />
-                            </div>
-                          )}
+                          <div className="">
+                            {voteIsActive == true ? (
+                              <div className="">
+                                {user ? (
+                                  <div
+                                    className={`${idPemainVote === item.id ? `bg-slate-600 text-white` : ``} font-bold border-[1px] border-stone-400 shadow-md rounded-md p-1 active:bg-blue-200`}
+                                    onClick={() => {
+                                      setKlikVote(true);
+                                      setMyPemain(item);
+                                    }}
+                                  >
+                                    {idPemainVote === item.id
+                                      ? `voted`
+                                      : `vote`}
+                                  </div>
+                                ) : (
+                                  <div
+                                    className={`font-bold border-[1px] border-stone-400 shadow-md rounded-md p-1 active:bg-blue-200`}
+                                    onClick={() => {
+                                      setPopUpUser("open");
+                                    }}
+                                  >
+                                    vote
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <div
+                                className={``}
+                                onClick={() => {
+                                  setKlikProfile(true);
+                                  setMyPemainProfile(item);
+                                }}
+                              >
+                                <FiArrowRight className="opacity-50" />
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ))}
@@ -482,6 +487,45 @@ const TeamIdPage = ({ params }: { params: { id: string } }) => {
                   <p className="font-bold bg-red-600 text-white">{redC}</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className={`${
+          popUpUser !== ""
+            ? `top-0 ease-out opacity-100`
+            : `-top-[150%] opacity-0 ease-out`
+        } w-full bg-stone-500/80 fixed laptop:px-[15%] h-screen z-50 duration-300 delay-300`}
+      >
+        <div className="mt-10 bg-white p-4 rounded-xl min-h-[80%]">
+          <div className="flex justify-between">
+            <button
+              onClick={() => {
+                setPopUpUser("");
+              }}
+              className="font-bold text-stone-700 rounded-md cursor-pointer active:bg-blue-200"
+            >
+              <TfiClose size={20} />
+            </button>
+          </div>
+          <div className="mt-4">
+            <p className="font-bold text-xl text-center bg-stone-100 rounded-md p-2">
+              Vote Log
+            </p>
+            <div className="text-center text-sm italic text-slate-500 my-10">
+              <p>
+                Untuk melakukan vote, anda harus masuk akun ID terlebih dahulu.
+                Silahkan Login atau register jika belum memiliki.
+              </p>
+            </div>
+            <div className="flex justify-center">
+              <Link
+                href={`/login`}
+                className={`text-center bg-slate-800 text-white w-full font-medium py-2.5 px-6 text-base rounded-md hover:bg-slate-600 mx-[20%]`}
+              >
+                Login
+              </Link>
             </div>
           </div>
         </div>

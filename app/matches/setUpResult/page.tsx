@@ -29,6 +29,7 @@ import { TbScoreboard } from "react-icons/tb";
 import { IoIosArrowDropleft } from "react-icons/io";
 import { ImagePemainLineUp } from "@/components/registration/pemain/imagePemain";
 import { ImageEventUnOp } from "@/components/pageComponent/image/event";
+import Navbar from "@/components/pageComponent/navbar/page";
 
 const ListTeamPage = () => {
   const params = useSearchParams();
@@ -392,6 +393,8 @@ const ListTeamPage = () => {
 
   return (
     <div className="">
+      <Navbar data={user} role={role} />
+      <div className="h-20 laptop:h-24"></div>
       <div
         className={`${
           klikTimA ? `opacity-100` : `-translate-x-full opacity-0`
@@ -656,7 +659,7 @@ const ListTeamPage = () => {
           </div>
         </div>
       </div>
-      <div className="bg-stone-100 p-2 flex justify-between items-center">
+      <div className="bg-stone-100 p-2 flex justify-between items-center mt-[20px]">
         <div className="flex mx-4 text-[20px] laptop:text-[26px]">
           <p className="mr-1">Matchday</p>
           <p className="font-bold">Result</p>
@@ -1593,7 +1596,7 @@ const ListTeamPage = () => {
       </div>
       <div
         className={`${
-          klikRef ? `top-0 ease-out` : `-top-[100%] ease-out`
+          klikRef ? `top-0 ease-out` : `-top-[150%] ease-out`
         } bg-stone-500/80 fixed w-screen h-screen z-50 duration-300 delay-300 overflow-y-scroll`}
       >
         <div className="mt-10 bg-white p-4 rounded-xl min-h-[80%]">

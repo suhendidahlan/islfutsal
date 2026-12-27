@@ -11,6 +11,24 @@ import Link from "next/link";
 import { FaDeleteLeft } from "react-icons/fa6";
 import { ImageDok } from "@/components/pageComponent/image/dokumentasi";
 
+const viewEmpty = {
+  id: "",
+  idKompetisi: "",
+  idRegional: "",
+  idNomorTanding: "",
+  idHari: "",
+  idBabak: "",
+  createdAt: new Date(),
+  updatedAt: new Date(),
+  idPertandingan: "",
+  idVendor: "",
+  idPemain: "",
+  gambar: "/user.jpg",
+  keyGambar: "/user.jpg",
+  harga: 0,
+  isActive: false,
+};
+
 const ListTeamPage = () => {
   const params = useSearchParams();
   const search = params.get("search");
@@ -49,7 +67,7 @@ const ListTeamPage = () => {
 
   //view
   const [view, setView] = useState(false);
-  const [myView, setMyView] = useState<imageDok>();
+  const [myView, setMyView] = useState<imageDok>(viewEmpty);
   const [isBeli, setIsBeli] = useState(false);
   const [downLoading, setDownLoading] = useState(false);
   useEffect(() => {
@@ -388,24 +406,35 @@ const ListTeamPage = () => {
           view
             ? `top-0 ease-out opacity-100`
             : `left-[-100%] ease-out opacity-0`
-        } bg-stone-500/90 fixed w-screen laptop:w-[100%] h-screen z-50 duration-300 delay-300`}
+        } bg-stone-500/90 fixed w-screen laptop:w-[100%] h-screen z-50 duration-300 delay-300 overflow-y-scroll`}
       >
         <div className="laptop:mx-[30%]">
           <div className="flex justify-start mx-4 my-5">
             <button
               onClick={() => {
                 setView(!view);
+                setMyView(viewEmpty);
               }}
               className="active:bg-blue-200 font-bold text-white rounded-md cursor-pointer"
             >
               <TfiClose size={30} />
             </button>
           </div>
-          <div className="my-[180px] laptop:my-[10%]">
+          <div className="my-[30px] laptop:my-[10%]">
             <div>
               <div className="">
                 <p
-                  className={`${isBeli == true || myView?.harga == 0 ? `hidden` : `absolute text-[40px] laptop:text-[60px] font-bold text-center w-full text-white opacity-50 top-[330px] laptop:left-[25px]`}`}
+                  className={`${isBeli == true || myView?.harga == 0 ? `hidden` : `absolute text-[40px] laptop:text-[60px] font-bold text-center w-full text-white opacity-50 top-[100px] laptop:left-[25px]`}`}
+                >
+                  ISL FUTSAL
+                </p>
+                <p
+                  className={`${isBeli == true || myView?.harga == 0 ? `hidden` : `absolute text-[40px] laptop:text-[60px] font-bold text-center w-full text-white opacity-50 top-[210px] laptop:left-[25px]`}`}
+                >
+                  ISL FUTSAL
+                </p>
+                <p
+                  className={`${isBeli == true || myView?.harga == 0 ? `hidden` : `absolute text-[40px] laptop:text-[60px] font-bold text-center w-full text-white opacity-50 top-[320px] laptop:left-[25px]`}`}
                 >
                   ISL FUTSAL
                 </p>
