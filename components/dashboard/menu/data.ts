@@ -207,14 +207,14 @@ export const MenuNavbar = [
     activeSegment: "ticket",
     icon: "setupticket",
   },
-  {
-    id: 21,
-    idMenu: 5,
-    title: "Statistics",
-    href: "/dashboard/statistik",
-    activeSegment: "statistik",
-    icon: "statistics",
-  },
+  // {
+  //   id: 21,
+  //   idMenu: 5,
+  //   title: "Statistics",
+  //   href: "/dashboard/statistik",
+  //   activeSegment: "statistik",
+  //   icon: "statistics",
+  // },
   {
     id: 22,
     idMenu: 5,

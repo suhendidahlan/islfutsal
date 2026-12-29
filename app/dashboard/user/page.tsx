@@ -52,11 +52,27 @@ const Dashboard = () => {
         </div>
         <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
           <div className="flex justify-center">
+            <Link href={`/dashboard/user/screening`}>
+              <RiQuestionnaireFill size={35} />
+            </Link>
+          </div>
+          <div className="text-xs">Screening</div>
+        </div>
+        <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
+          <div className="flex justify-center">
             <Link href={`/dashboard/user/pelunas`}>
               <RiQuestionnaireFill size={35} />
             </Link>
           </div>
           <div className="text-xs">Pelunas</div>
+        </div>
+        <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
+          <div className="flex justify-center">
+            <Link href={`/dashboard/user/pelunasSuporter`}>
+              <RiQuestionnaireFill size={35} />
+            </Link>
+          </div>
+          <div className="text-xs">Pelunas Suporter</div>
         </div>
         <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
           <div className="flex justify-center">

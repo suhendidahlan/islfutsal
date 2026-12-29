@@ -240,8 +240,12 @@ export const updateDataUserAdmin = async (
     redirect(`/dashboard/user/users`);
   } else if (userNew?.role === "admin" && userNew?.isActive == true) {
     redirect(`/dashboard/user/admin`);
+  } else if (userNew?.role === "screening" && userNew?.isActive == true) {
+    redirect(`/dashboard/user/screening`);
   } else if (userNew?.role === "pelunas" && userNew?.isActive == true) {
     redirect(`/dashboard/user/pelunas`);
+  } else if (userNew?.role === "pelunasSuporter" && userNew?.isActive == true) {
+    redirect(`/dashboard/user/pelunasSuporter`);
   } else if (userNew?.role === "gate" && userNew?.isActive == true) {
     redirect(`/dashboard/user/gate`);
   } else if (userNew?.isActive == false) {

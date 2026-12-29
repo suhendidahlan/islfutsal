@@ -2,7 +2,15 @@
 import React, { useEffect, useState } from "react";
 import TiketScannerPelunas from "@/components/pelunas/ticket/scan";
 import { useRouter, useSearchParams } from "next/navigation";
-import { gambar, Session, ticket, transaksi, User } from "@prisma/client";
+import {
+  gambar,
+  imageDokTrans,
+  Session,
+  team,
+  ticket,
+  transaksi,
+  User,
+} from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
 import { IoIosArrowRoundForward, IoMdClose } from "react-icons/io";
@@ -16,11 +24,14 @@ import QRCodeImage from "@/components/pageComponent/qrcode/qrCodeImage";
 
 const TiketScannerPelunasPage = () => {
   const params = useSearchParams();
+  const search = params.get("search");
   const idUser = params.get("idUser");
   const paramsRoute = useRouter();
   const [session, setSession] = useState<any>();
   const [user, setUser] = useState<User>();
   const [pertandingan, setPertandingan] = useState<ticket[]>([]);
+  const [teams, setTeams] = useState<team[]>([]);
+  const [imgDokTrans, setImgDokTrans] = useState<imageDokTrans[]>([]);
   const [transaksi, setTransaksi] = useState<transaksi[]>([]);
   const [transaksiRefund, setTransaksiRefund] = useState<transaksi[]>([]);
   const [allTicket, setAllTicket] = useState<ticket[]>([]);
@@ -41,12 +52,14 @@ const TiketScannerPelunasPage = () => {
           setSession(data.session);
           setUser(data.user);
           setPertandingan(data.pertandingan);
+          setTeams(data.teams);
+          setImgDokTrans(data.imgDokTrans);
           setTransaksi(data.transaksi);
           setTransaksiRefund(data.transaksiRefund);
           setAllTicket(data.allTicket);
         });
     };
-    fetching(`/api/dashboard/pelunas/detail?idUser=${idUser}`);
+    fetching(`/api/dashboard/pelunas/detail?search=${search}&idUser=${idUser}`);
   }, []);
 
   useEffect(() => {
@@ -160,6 +173,47 @@ const TiketScannerPelunasPage = () => {
     }
   }, [searchTrans]);
 
+  //search registrasi + dokumentasi
+  //search
+  const [myResultReg, setMyResultReg] = useState<transaksi[]>([]);
+  useEffect(() => {
+    if (transaksi.length > 0) {
+      setMyResultReg(transaksi);
+    }
+  }, [transaksi]);
+  const [searchTransReg, setSearchTransReg] = useState("");
+  const [butSearchReg, setButSearchReg] = useState(false);
+  useEffect(() => {
+    if (butSearchReg == true) {
+      const src = transaksi.filter(
+        (dt) =>
+          dt.idTransaksi === searchTransReg ||
+          dt.nama.toLowerCase().includes(searchTransReg.toLowerCase()) ||
+          dt.email === searchTransReg ||
+          dt.namaProduk === searchTransReg,
+      );
+      if (src.length > 0) {
+        setMyResultReg(src);
+        setButSearchReg(false);
+      } else {
+        setMyResultReg([]);
+        setButSearchReg(false);
+      }
+    }
+  }, [butSearchReg]);
+
+  const clearTrReg = () => {
+    setMyResultReg(transaksi);
+    setButSearchReg(false);
+  };
+  const debounceClearReg = debounce(clearTrReg, 2000);
+
+  useEffect(() => {
+    if (searchTransReg === "") {
+      debounceClearReg();
+    }
+  }, [searchTransReg]);
+
   // Refund Ticket
   const [myRefund, setMyRefund] = useState<newTrans>();
   const [myRefundMatch, setMyRefundMatch] = useState<ticket>();
@@ -198,6 +252,8 @@ const TiketScannerPelunasPage = () => {
           setSession(data.session);
           setUser(data.user);
           setPertandingan(data.pertandingan);
+          setTeams(data.teams);
+          setImgDokTrans(data.imgDokTrans);
           setTransaksi(data.transaksi);
           setTransaksiRefund(data.transaksiRefund);
           setAllTicket(data.allTicket);
@@ -208,7 +264,9 @@ const TiketScannerPelunasPage = () => {
         });
     };
     if (resRefund === "success") {
-      fetching(`/api/dashboard/pelunas/detail?idUser=${idUser}`);
+      fetching(
+        `/api/dashboard/pelunas/detail?search=${search}&idUser=${idUser}`,
+      );
     }
   }, [resRefund]);
 
@@ -219,7 +277,8 @@ const TiketScannerPelunasPage = () => {
   useEffect(() => {
     const dataSetor = {
       idUser: session?.user?.id,
-      listTrans: myTrans,
+      listTrans: search === "ticket" ? myTrans : transaksi,
+      category: search,
     };
     const fetchSetor = async (url: string) => {
       await fetch(url, {
@@ -254,13 +313,17 @@ const TiketScannerPelunasPage = () => {
           setSession(data.session);
           setUser(data.user);
           setPertandingan(data.pertandingan);
+          setTeams(data.teams);
+          setImgDokTrans(data.imgDokTrans);
           setTransaksi(data.transaksi);
           setTransaksiRefund(data.transaksiRefund);
           setAllTicket(data.allTicket);
         });
     };
     if (resSetor === "success") {
-      fetching(`/api/dashboard/pelunas/detail?idUser=${idUser}`);
+      fetching(
+        `/api/dashboard/pelunas/detail?search=${search}&idUser=${idUser}`,
+      );
     }
   }, [resSetor]);
 
@@ -433,7 +496,7 @@ const TiketScannerPelunasPage = () => {
             </div>
           </div>
         </div>
-        <div className="">
+        <div className={`${search === "ticket" ? `` : `hidden`}`}>
           {pertandingan.map((prt: ticket, i: any) => {
             const tick = ticket.filter(
               (dt) => dt.idPertandingan === prt.idPertandingan,
@@ -554,6 +617,105 @@ const TiketScannerPelunasPage = () => {
           >
             Lihat Semua Detail Transaksi
             <HiArrowLongRight size={20} className="mx-1 opacity-50" />
+          </div>
+        </div>
+      </div>
+      <div
+        className={`${search !== "ticket" ? `` : `hidden`} text-[18px] bg-white duration-200 ease-out z-40 fixed w-full h-screen`}
+      >
+        <div className="bg-stone-100 text-center p-2 my-2">
+          Detail Transaction
+        </div>
+        <div className="text-center my-3">
+          <button
+            className={`text-white px-12 py-1 rounded-md ${loadingSetor == true ? `bg-slate-500` : `bg-slate-800`}`}
+            onClick={() => {
+              setButSetor("submit");
+              setLoadingSetor(true);
+            }}
+          >
+            {loadingSetor == true ? `Processing...` : `Setor`}
+          </button>
+        </div>
+        <div className="my-5">
+          <p className="mx-3 text-xs italic text-stone-400">
+            Search by Name, Transaction ID, or Email.
+          </p>
+          <div className="flex mx-3 my-2 items-center">
+            <div className="w-[70%]">
+              <input
+                type="text"
+                placeholder="Search..."
+                onChange={(e: any) => setSearchTransReg(e.target.value)}
+                className="shadow-md border border-[1px] border-slate-300 text-sm rounded-md text-center p-1 w-[90%]"
+              />
+            </div>
+            <div className="w-[10%]" onClick={() => setButSearchReg(true)}>
+              <CiSearch size={25} className="opacity-50" />
+            </div>
+            <div className="w-[20%] text-sm">
+              <button
+                className={`shadow-md text-white px-3 py-1 rounded-md ${searchTrans !== "" ? `bg-slate-800` : `bg-slate-500`}`}
+                onClick={() => {
+                  if (searchTransReg !== "") {
+                    setButSearchReg(true);
+                  } else {
+                    setButSearchReg(false);
+                  }
+                }}
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="m-2">
+          <div className="flex text-xs text-slate-400 w-full border-b p-1">
+            <p className="w-[10%]">No</p>
+            <p className="w-[45%]">Nama</p>
+            <p className="w-[10%]">{search === "registrasi" ? `St.` : `Qty`}</p>
+            <p className="w-[25%]">Total</p>
+            <p className="w-[10%]">Action</p>
+          </div>
+          <div className="my-2 h-[700px] overflow-y-scroll">
+            <div className="">
+              {myResultReg.map((item, i) => {
+                return (
+                  <div className="flex text-sm my-1" key={item.id}>
+                    <p className="w-[10%] text-slate-400">{i + 1}</p>
+                    <div
+                      className="w-[45%]"
+                      onClick={() => {
+                        // setButView(true);
+                        // setMyRefund(item);
+                      }}
+                    >
+                      {search === "registrasi"
+                        ? `${item.namaProduk}`
+                        : `${item.nama}`}
+                    </div>
+                    <p className="w-[10%] text-center">
+                      {search === "registrasi" ? item.size : item.qty}
+                    </p>
+                    <p className="w-[25%]">{rupiah.format(item.total)}</p>
+                    <div
+                      className="w-[10%] flex justify-center"
+                      onClick={() => {
+                        // setButView(true);
+                        // setMyRefund(item);
+                      }}
+                    >
+                      <VscEye size={15} className="opacity-50" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {myResultReg.length == 0 && (
+              <div className="text-center italic text-sm">
+                Data Tidak Ditemukan.
+              </div>
+            )}
           </div>
         </div>
       </div>

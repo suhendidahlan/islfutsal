@@ -2,15 +2,15 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { pemain, transaksi, User } from "@prisma/client";
+import { pemain, User } from "@prisma/client";
 import { DeleteButton } from "@/components/dashboard/competition/button";
 import { BiEditAlt } from "react-icons/bi";
 import ScrollToTop from "@/components/pageComponent/pageToTop";
 import useDebounce from "@/components/pageComponent/debounce/useDebounce";
 import { PaginationWithLinks } from "@/components/pageComponent/pagination/paginationLink";
-import { DeleteButtonTransaksi } from "@/components/dashboard/transaksi/button";
+import { DeleteButtonUser } from "@/components/user/button";
 import { useRouter } from "next/navigation";
-import CountPelunas from "@/components/dashboard/ticket/statistik/countPelunas";
+import { ImageUsers } from "@/components/pageComponent/image/users";
 
 const DELAY = 2000;
 
@@ -70,7 +70,7 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
 
   useEffect(() => {
     fetching(
-      `/api/dashboard/user/admin?page=${currentPage}&perPage=${postsPerPage}`
+      `/api/dashboard/user/pelunas/suporter?page=${currentPage}&perPage=${postsPerPage}`,
     );
   }, []);
 
@@ -84,35 +84,64 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
       <div className="">
         <div className="flex justify-between m-4">
           <div className="text-center font-bold text-[18px] laptop:text-[22px]">
-            TRANSACTIONS LIST
+            PELUNAS SUPORTER LIST
           </div>
         </div>
-        <div className="">
-          <p>Search by ID / Name :</p>
+        <div className="text-center my-3">
+          <p className="text-sm">Search by Name / Email :</p>
           <input
             type="text"
             onChange={(e: any) => setSearch(e.target.value)}
             className="bg-stone-100 rounded-md p-2"
           />
         </div>
-        <div className="flex even:bg-stone-100 mx-4 text-sm items-center py-2 w-full font-bold">
+        <div className="flex even:bg-stone-100 mx-4 text-sm items-center py-2 font-bold">
           <div className="w-[10%] px-2 laptop:px-4">No</div>
-          <div className="w-[30%]">Name</div>
-          <div className="w-[30%]">Email</div>
-          <div className="w-[30%] px-2">Total Scan / Total Uang Masuk</div>
+          <div className="hidden laptop:w-[10%] laptop:block">Foto</div>
+          <div className="hidden laptop:w-[30%] laptop:px-2 laptop:block">
+            Nama
+          </div>
+          <div className="w-[60%] laptop:w-[20%] px-2">Email</div>
+          <div className="hidden laptop:w-[20%] laptop:px-2 laptop:block">
+            Role
+          </div>
+          <div className="flex items-center justify-between w-[30%] laptop:w-[20%] px-2">
+            Action
+          </div>
         </div>
         <div className="my-4">
           {result.map((item: User, no: any) => (
             <div
-              className="flex border-b mx-4 text-sm items-center p-1 w-full"
+              className="flex border-b mx-4 text-sm items-center p-1"
               key={item.id}
             >
               <div className="w-[10%] px-2 laptop:px-4">{no + 1} .</div>
-              <div className="w-[30%] px-2">{item.name}</div>
-              <div className="w-[30%] px-2">{item.email}</div>
-
-              <div className="w-[30%] px-2">
-                <CountPelunas data={item} />
+              <div className="hidden laptop:w-[10%] laptop:block">
+                <ImageUsers
+                  src={item.keyImage}
+                  alt=""
+                  width={100}
+                  height={100}
+                  myClass="rounded-t-md w-[50px] h-full"
+                />
+              </div>
+              <div className="hidden laptop:w-[30%] laptop:px-2 laptop:block">
+                {item.name}
+              </div>
+              <div className="w-[60%] text-xs laptop:text-sm laptop:w-[20%] px-2">
+                {item.email}
+              </div>
+              <div className="hidden laptop:w-[20%] laptop:px-2 laptop:block">
+                {item.role}
+              </div>
+              <div className="flex items-center justify-between w-[30%] laptop:w-[20%] px-2">
+                <Link
+                  href={`/dashboard/user/edit/${item.id}`}
+                  className="w-full hover:opacity-50 mx-1 p-1"
+                >
+                  <BiEditAlt size={20} className="text-stone-500" />
+                </Link>
+                <DeleteButtonUser id={item.id} />
               </div>
             </div>
           ))}

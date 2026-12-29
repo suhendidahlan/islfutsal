@@ -111,7 +111,9 @@ const EditUserAccountAdmin = ({ data }: { data: User }) => {
           <select name="role" className="p-2" defaultValue={data.role}>
             <option value="user">User</option>
             <option value="admin">Admin</option>
+            <option value="screening">Screening</option>
             <option value="pelunas">Pelunas</option>
+            <option value="pelunasSuporter">Pelunas Suporter</option>
             <option value="gate">Ticket Killer</option>
           </select>
           <div aria-live="polite" aria-atomic="true">
