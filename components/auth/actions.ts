@@ -18,11 +18,11 @@ const RegisterSchema = z
     email: z.string().email("Invalid Email !"),
     password: z
       .string()
-      .min(8, "Password harus lebih dari 8 huruf / angka")
+      .min(5, "Password harus lebih dari 5 huruf / angka")
       .max(32, "Password tidak boleh lebih dari 32 huruf / angka"),
     confirmpassword: z
       .string()
-      .min(8, "Password harus lebih dari 8 huruf / angka")
+      .min(5, "Password harus lebih dari 5 huruf / angka")
       .max(32, "Password tidak boleh lebih dari 32 huruf / angka"),
   })
   .refine((data) => data.password === data.confirmpassword, {
@@ -34,7 +34,7 @@ const SignInSchema = z.object({
   email: z.string().email("Invalid Email !"),
   password: z
     .string()
-    .min(8, "Password harus lebih dari 8 huruf / angka")
+    .min(5, "Password harus lebih dari 5 huruf / angka")
     .max(32, "Password tidak boleh lebih dari 32 huruf / angka"),
 });
 
@@ -45,11 +45,11 @@ const ForgetPassSchema = z.object({
 const EditPassSchema = z.object({
   password: z
     .string()
-    .min(8, "Password harus lebih dari 8 huruf / angka")
+    .min(5, "Password harus lebih dari 5 huruf / angka")
     .max(32, "Password tidak boleh lebih dari 32 huruf / angka"),
   confirmpassword: z
     .string()
-    .min(8, "Password harus lebih dari 8 huruf / angka")
+    .min(5, "Password harus lebih dari 5 huruf / angka")
     .max(32, "Password tidak boleh lebih dari 32 huruf / angka"),
 });
 

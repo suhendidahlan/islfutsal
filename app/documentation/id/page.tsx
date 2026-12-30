@@ -408,7 +408,7 @@ const ListTeamPage = () => {
             : `left-[-100%] ease-out opacity-0`
         } bg-stone-500/90 fixed w-screen laptop:w-[100%] h-screen z-50 duration-300 delay-300 overflow-y-scroll`}
       >
-        <div className="laptop:mx-[30%]">
+        <div className="laptop:mx-[30%] pb-[100px]">
           <div className="flex justify-start mx-4 my-5">
             <button
               onClick={() => {

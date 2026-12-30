@@ -3,31 +3,27 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { pemain, team } from "@prisma/client";
-import { getDataTeamsByIdNomorTanding } from "@/components/dashboard/teams/data";
 import { DeleteButtonTeam } from "@/components/dashboard/teams/button";
 import ScrollToTop from "@/components/pageComponent/pageToTop";
 import { BiEditAlt } from "react-icons/bi";
-import {
-  getDataOfficialsByIdTeam,
-  getDataPlayersByIdTeam,
-} from "@/components/dashboard/pemain/data";
 import { useRouter } from "next/navigation";
 
 const ListTeamPage = ({ params }: { params: { id: string } }) => {
   const router = useRouter();
   const [teams, setTeams] = useState<team[]>([]);
   const [allPemain, setAllPemain] = useState<pemain[]>([]);
-  const fetching = async (url: string) => {
-    await fetch(url)
-      .then((res) => {
-        return res.json();
-      })
-      .then((data) => {
-        setTeams(data.teams);
-        setAllPemain(data.pemain);
-      });
-  };
+
   useEffect(() => {
+    const fetching = async (url: string) => {
+      await fetch(url)
+        .then((res) => {
+          return res.json();
+        })
+        .then((data) => {
+          setTeams(data.teams);
+          setAllPemain(data.pemain);
+        });
+    };
     fetching(`/api/dashboard/kompetisi/teams?search=${params.id}`);
   }, []);
   return (

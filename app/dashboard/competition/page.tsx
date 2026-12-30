@@ -2,26 +2,26 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getDataKompetisi } from "@/components/dashboard/competition/data";
 import { kompetisi } from "@prisma/client";
 import { DeleteButton } from "@/components/dashboard/competition/button";
 import { BiEditAlt } from "react-icons/bi";
 import ScrollToTop from "@/components/pageComponent/pageToTop";
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";
 
-const CompetitionPage = () => {
+const Kompetisi = () => {
   const [kompetisi, setKompetisi] = useState<kompetisi[]>([]);
-  const fetching = async (url: string) => {
-    await fetch(url)
-      .then((res) => {
-        return res.json();
-      })
-      .then((data) => {
-        setKompetisi(data.kompetisi);
-      });
-  };
+
   useEffect(() => {
+    const fetching = async (url: string) => {
+      await fetch(url)
+        .then((res) => {
+          return res.json();
+        })
+        .then((data) => {
+          setKompetisi(data.kompetisi);
+        });
+    };
     fetching(`/api/dashboard/kompetisi`);
   }, []);
   return (
@@ -101,4 +101,4 @@ const CompetitionPage = () => {
   );
 };
 
-export default CompetitionPage;
+export default Kompetisi;

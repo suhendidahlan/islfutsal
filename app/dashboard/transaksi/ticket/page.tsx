@@ -43,7 +43,8 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
       const data = transaksi.filter((item) => {
         return (
           item.idTransaksi?.toLowerCase().includes(search.toLowerCase()) ||
-          item.nama?.toLowerCase().includes(search.toLowerCase())
+          item.nama?.toLowerCase().includes(search.toLowerCase()) ||
+          item.email?.toLowerCase().includes(search.toLowerCase())
         );
       });
       setResult(data);
@@ -56,7 +57,7 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
 
   useEffect(() => {
     fetching(
-      `/api/dashboard/transaksi/ticket?page=${currentPage}&perPage=${postsPerPage}`
+      `/api/dashboard/transaksi/ticket?page=${currentPage}&perPage=${postsPerPage}`,
     );
   }, []);
 
@@ -70,7 +71,7 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
       <div className="">
         <div className="flex justify-between m-4">
           <div className="text-center font-bold text-[18px] laptop:text-[22px]">
-            TRANSACTIONS LIST
+            TRANSACTIONS LIST TICKETS
           </div>
         </div>
         <div className="">
@@ -100,9 +101,7 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
             >
               <div className="w-[10%] px-2 laptop:px-4">{no + 1} .</div>
               <div className="w-[30%] px-2">
-                <Link href={`/dashboard/competition/regional/${item.id}`}>
-                  {item.namaProduk}
-                </Link>
+                <Link href={``}>{item.namaProduk}</Link>
               </div>
               <div className="w-[20%] px-2">{item.total}</div>
               <div className="w-[20%] px-2">{item.nama}</div>

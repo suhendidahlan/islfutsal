@@ -50,6 +50,14 @@ const Dashboard = () => {
           </div>
           <div className="text-xs">Registrasi</div>
         </div>
+        <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
+          <div className="flex justify-center">
+            <Link href={`/dashboard/transaksi/dokumentasi`}>
+              <RiQuestionnaireFill size={35} />
+            </Link>
+          </div>
+          <div className="text-xs">Dokumentasi</div>
+        </div>
       </div>
     </>
   );

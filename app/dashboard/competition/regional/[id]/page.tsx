@@ -3,24 +3,24 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { kategoriRegional } from "@prisma/client";
-import { getDataRegionalByIdKompetisi } from "@/components/dashboard/competition/regional/data";
 import { DeleteButtonRegional } from "@/components/dashboard/competition/regional/button";
 import { BiEditAlt } from "react-icons/bi";
 import ScrollToTop from "@/components/pageComponent/pageToTop";
 // export const dynamic = "force-dynamic";
 
-const CompetitionPage = ({ params }: { params: { id: string } }) => {
+const RegionalPage = ({ params }: { params: { id: string } }) => {
   const [regional, setRegional] = useState<kategoriRegional[]>([]);
-  const fetching = async (url: string) => {
-    await fetch(url)
-      .then((res) => {
-        return res.json();
-      })
-      .then((data) => {
-        setRegional(data.regional);
-      });
-  };
+
   useEffect(() => {
+    const fetching = async (url: string) => {
+      await fetch(url)
+        .then((res) => {
+          return res.json();
+        })
+        .then((data) => {
+          setRegional(data.regional);
+        });
+    };
     fetching(`/api/dashboard/kompetisi/regional?search=${params.id}`);
   }, []);
 
@@ -95,4 +95,4 @@ const CompetitionPage = ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default CompetitionPage;
+export default RegionalPage;

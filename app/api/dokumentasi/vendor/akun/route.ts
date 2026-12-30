@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
-import { pertandingan } from "@prisma/client";
+import { imageDokTrans, pertandingan } from "@prisma/client";
 
 export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
   let akses;
   let logo;
   //
-  let pertandingan;
-  let allItems;
+  const pertandingan: pertandingan[] = [];
+  const allItems: imageDokTrans[] = [];
   let vendor;
 
   if (idVendor) {
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
       where: { idVendor, isActive: true },
     });
     const itm = items[0];
-    allItems = items;
+    allItems.push(...items);
     const prtItems = items.filter((obj, i, arr) => {
       return (
         arr.findIndex((dt) => dt.idPertandingan === obj.idPertandingan) === i
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
         const myPrt = matches.filter((mt) => mt.id === dt.idPertandingan)[0];
         prt.push(myPrt);
       });
-      pertandingan = prt;
+      pertandingan.push(...prt);
     }
 
     if (session) {

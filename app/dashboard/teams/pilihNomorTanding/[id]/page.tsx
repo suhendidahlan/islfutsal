@@ -2,21 +2,21 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { nomorTanding } from "@prisma/client";
-import { getDataNoTandingByIdRegional } from "@/components/dashboard/competition/nomorTanding/data";
 import { TiArrowRight } from "react-icons/ti";
 
-const CompetitionPage = ({ params }: { params: { id: string } }) => {
+const NomorTandingTeam = ({ params }: { params: { id: string } }) => {
   const [noTanding, setNoTanding] = useState<nomorTanding[]>([]);
-  const fetching = async (url: string) => {
-    await fetch(url)
-      .then((res) => {
-        return res.json();
-      })
-      .then((data) => {
-        setNoTanding(data.noTanding);
-      });
-  };
+
   useEffect(() => {
+    const fetching = async (url: string) => {
+      await fetch(url)
+        .then((res) => {
+          return res.json();
+        })
+        .then((data) => {
+          setNoTanding(data.noTanding);
+        });
+    };
     fetching(`/api/dashboard/kompetisi/nomorTanding?search=${params.id}`);
   }, []);
 
@@ -56,4 +56,4 @@ const CompetitionPage = ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default CompetitionPage;
+export default NomorTandingTeam;

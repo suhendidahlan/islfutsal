@@ -62,6 +62,9 @@ const ScannerLunas = () => {
           <div className="bg-stone-100 p-4 rounded-md text-center">
             <Link href={`/pelunas/ticket`}>Ticketing</Link>
           </div>
+          <div className="bg-stone-100 p-4 rounded-md text-center">
+            <Link href={`/pelunas/dokumentasi`}>Dokumentasi</Link>
+          </div>
           {user?.role === "admin" ? (
             <div className="bg-stone-100 p-4 rounded-md text-center">
               <Link href={`/pelunas/registration`}>Registration</Link>

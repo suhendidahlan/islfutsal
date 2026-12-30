@@ -13,13 +13,10 @@ import {
   items,
   kompetisi,
   produk,
-  produkSmt,
   team,
-  User,
   youtube,
 } from "@prisma/client";
 import HomeTV from "@/components/pageComponent/youtube/homeTV";
-import ProdukListSmt from "@/components/pageComponent/produkSmt/produkSmt";
 import { useEffect, useRef, useState } from "react";
 import LatestMatch from "@/components/homepage/latestMatch";
 import bgImage1 from "@/public/bgimage1.jpg";

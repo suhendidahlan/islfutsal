@@ -8,20 +8,21 @@ import { DeleteButtonVenue } from "@/components/dashboard/competition/venue/butt
 import ScrollToTop from "@/components/pageComponent/pageToTop";
 import { BiEditAlt } from "react-icons/bi";
 
-const CompetitionPage = ({ params }: { params: { id: string } }) => {
+const NomorTanding = ({ params }: { params: { id: string } }) => {
   const [noTanding, setNoTanding] = useState<nomorTanding[]>([]);
   const [venue, setVenue] = useState<venue[]>([]);
-  const fetching = async (url: string) => {
-    await fetch(url)
-      .then((res) => {
-        return res.json();
-      })
-      .then((data) => {
-        setNoTanding(data.noTanding);
-        setVenue(data.venue);
-      });
-  };
+
   useEffect(() => {
+    const fetching = async (url: string) => {
+      await fetch(url)
+        .then((res) => {
+          return res.json();
+        })
+        .then((data) => {
+          setNoTanding(data.noTanding);
+          setVenue(data.venue);
+        });
+    };
     fetching(`/api/dashboard/kompetisi/nomorTanding?search=${params.id}`);
   }, []);
 
@@ -138,4 +139,4 @@ const CompetitionPage = ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default CompetitionPage;
+export default NomorTanding;

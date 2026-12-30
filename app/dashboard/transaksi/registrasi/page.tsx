@@ -44,7 +44,8 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
       const data = transaksi.filter((item) => {
         return (
           item.idTransaksi?.toLowerCase().includes(search.toLowerCase()) ||
-          item.nama?.toLowerCase().includes(search.toLowerCase())
+          item.nama?.toLowerCase().includes(search.toLowerCase()) ||
+          item.email?.toLowerCase().includes(search.toLowerCase())
         );
       });
       setResult(data);
@@ -57,7 +58,7 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
 
   useEffect(() => {
     fetching(
-      `/api/dashboard/transaksi/registrasi?page=${currentPage}&perPage=${postsPerPage}`
+      `/api/dashboard/transaksi/registrasi?page=${currentPage}&perPage=${postsPerPage}`,
     );
   }, []);
 
@@ -71,7 +72,7 @@ const CompetitionPage = ({ searchParams }: HomeProps) => {
       <div className="">
         <div className="flex justify-between m-4">
           <div className="text-center font-bold text-[18px] laptop:text-[22px]">
-            TRANSACTIONS LIST
+            TRANSACTIONS LIST REGISTRASI
           </div>
         </div>
         <div className="">

@@ -192,7 +192,7 @@ const ListTeamPage = () => {
                 </div>
                 <div className="w-[20%] flex justify-center">
                   <Image
-                    src={match?.logoA || "/kosong.png"}
+                    src={match?.logoA || "/user.jpg"}
                     alt=""
                     width={100}
                     height={100}
@@ -216,7 +216,7 @@ const ListTeamPage = () => {
               <div className="flex items-center w-[42%]">
                 <div className="w-[20%] flex justify-center">
                   <Image
-                    src={match?.logoB || "/kosong.png"}
+                    src={match?.logoB || "/user.jpg"}
                     alt=""
                     width={100}
                     height={100}

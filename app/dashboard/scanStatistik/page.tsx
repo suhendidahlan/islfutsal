@@ -35,6 +35,15 @@ const Dashboard = async () => {
         <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
           <div className="flex">
             <Link
+              href={`/dashboard/scanStatistik/list?search=dokumantasi&cat=pelunas`}
+            >
+              Dokumentasi Non Admin
+            </Link>
+          </div>
+        </div>
+        <div className="bg-slate-200 p-2 m-2 text-center items-center rounded-md">
+          <div className="flex">
+            <Link
               href={`/dashboard/scanStatistik/list?search=ticket&cat=admin`}
             >
               Ticket Admin

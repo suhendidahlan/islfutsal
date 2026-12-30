@@ -227,7 +227,7 @@ const SetIdentityTicket = () => {
             })}
           </div>
         </div>
-        <div className="">
+        {/* <div className="">
           <div className="mb-5">
             <div className="flex items-center py-1 px-4 ">
               <p className="text-xl font-bold w-[70%]">Punya Kupon Diskon ?</p>
@@ -286,7 +286,7 @@ const SetIdentityTicket = () => {
               <></>
             )}
           </div>
-        </div>
+        </div> */}
         <div className="">
           <div className="mx-4 my-2">
             <div className="p-1">

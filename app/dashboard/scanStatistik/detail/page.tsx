@@ -621,7 +621,7 @@ const TiketScannerPelunasPage = () => {
         </div>
       </div>
       <div
-        className={`${search !== "ticket" ? `` : `hidden`} text-[18px] bg-white duration-200 ease-out z-40 fixed w-full h-screen`}
+        className={`text-[18px] bg-white duration-200 ease-out z-40 fixed w-full h-screen`}
       >
         <div className="bg-stone-100 text-center p-2 my-2">
           Detail Transaction
